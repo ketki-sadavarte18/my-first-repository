@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Canvas - Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAuth(); loadFormData();">
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Career Canvas</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Create Resume</a>
+                <a href="resumes.html">Saved Resumes</a>
+                <a href="resume.html">View Resume</a>
+                <button onclick="handleLogout()" class="btn-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Introductory Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h2 id="formHeading">Build Your Career Canvas</h2>
+            <p id="formSubheading">Enter your details below to save and generate your professional resume.</p>
+        </div>
+    </section>
+
+    <!-- Resume Builder Form Container -->
+    <main class="container">
+        <!-- Status Message Banner -->
+        <div id="formMessage" class="status-message" style="display: none;"></div>
+
+        <form id="resumeForm" onsubmit="generateResume(event)">
+
+            <!-- SECTION 1: Personal Information -->
+            <section class="form-card">
+                <h3>Section 1: Personal Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profTitle">Professional Title</label>
+                        <input type="text" id="profTitle" placeholder="Enter professional title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" placeholder="Enter address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City &amp; State</label>
+                        <input type="text" id="city" placeholder="Enter city and state">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="github">GitHub Profile</label>
+                        <input type="url" id="github" placeholder="https://github.com/yourname">
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="summary">Profile Summary / About Me</label>
+                    <textarea id="summary" rows="4" placeholder="Enter profile summary or description about yourself"></textarea>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Education -->
+            <section class="form-card">
+                <h3>Section 2: Education Details</h3>
+
+                <!-- Education Entry 1 -->
+                <div class="sub-section">
+                    <h4>Education 1</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="edu1Degree">Degree / Course</label>
+                            <input type="text" id="edu1Degree" placeholder="Enter degree or course">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu1College">College / Institute</label>
+                            <input type="text" id="edu1College" placeholder="Enter college or institute name">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu1Univ">University</label>
+                            <input type="text" id="edu1Univ" placeholder="Enter university or board">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu1Year">Year of Passing / Duration</label>
+                            <input type="text" id="edu1Year" placeholder="Enter year or duration">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu1Grade">Percentage / CGPA</label>
+                            <input type="text" id="edu1Grade" placeholder="Enter percentage or CGPA">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Entry 2 -->
+                <div class="sub-section">
+                    <h4>Education 2</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="edu2Degree">Degree / Class</label>
+                            <input type="text" id="edu2Degree" placeholder="Enter degree or class">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu2College">School / Junior College</label>
+                            <input type="text" id="edu2College" placeholder="Enter school or college name">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu2Univ">Board / Institution</label>
+                            <input type="text" id="edu2Univ" placeholder="Enter board or institution">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu2Year">Year of Passing</label>
+                            <input type="text" id="edu2Year" placeholder="Enter passing year">
+                        </div>
+                        <div class="form-group">
+                            <label for="edu2Grade">Percentage / Marks</label>
+                            <input type="text" id="edu2Grade" placeholder="Enter percentage or marks">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Skills -->
+            <section class="form-card">
+                <h3>Section 3: Technical &amp; Soft Skills</h3>
+                <div class="form-group full-width">
+                    <label for="skills">Technical &amp; Professional Skills</label>
+                    <input type="text" id="skills" placeholder="Enter skills separated by commas (e.g. HTML, CSS, JavaScript, MySQL)">
+                </div>
+            </section>
+
+            <!-- SECTION 4: Projects -->
+            <section class="form-card">
+                <h3>Section 4: Academic &amp; Personal Projects</h3>
+
+                <!-- Project Entry 1 -->
+                <div class="sub-section">
+                    <h4>Project 1</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="proj1Name">Project Title</label>
+                            <input type="text" id="proj1Name" placeholder="Enter project title">
+                        </div>
+                        <div class="form-group">
+                            <label for="proj1Tech">Technologies Used</label>
+                            <input type="text" id="proj1Tech" placeholder="Enter technologies used">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="proj1Desc">Project Description</label>
+                        <textarea id="proj1Desc" rows="3" placeholder="Enter project description"></textarea>
+                    </div>
+                </div>
+
+                <!-- Project Entry 2 -->
+                <div class="sub-section">
+                    <h4>Project 2</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="proj2Name">Project Title</label>
+                            <input type="text" id="proj2Name" placeholder="Enter project title">
+                        </div>
+                        <div class="form-group">
+                            <label for="proj2Tech">Technologies Used</label>
+                            <input type="text" id="proj2Tech" placeholder="Enter technologies used">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="proj2Desc">Project Description</label>
+                        <textarea id="proj2Desc" rows="3" placeholder="Enter project description"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Experience -->
+            <section class="form-card">
+                <h3>Section 5: Internship / Work Experience</h3>
+
+                <div class="sub-section">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="exp1Role">Job / Internship Title</label>
+                            <input type="text" id="exp1Role" placeholder="Enter job title or role">
+                        </div>
+                        <div class="form-group">
+                            <label for="exp1Company">Company Name</label>
+                            <input type="text" id="exp1Company" placeholder="Enter company name">
+                        </div>
+                        <div class="form-group">
+                            <label for="exp1Duration">Duration</label>
+                            <input type="text" id="exp1Duration" placeholder="Enter duration">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="exp1Desc">Description</label>
+                        <textarea id="exp1Desc" rows="3" placeholder="Enter description"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: Certifications & Achievements -->
+            <section class="form-card">
+                <h3>Section 6: Certifications &amp; Achievements</h3>
+                <div class="form-group full-width">
+                    <label for="certifications">Certifications, Awards &amp; Achievements</label>
+                    <textarea id="certifications" rows="4" placeholder="Enter certifications, awards, or achievements"></textarea>
+                </div>
+            </section>
+
+            <!-- SECTION 7: Hobbies & Interests -->
+            <section class="form-card">
+                <h3>Section 7: Hobbies &amp; Interests</h3>
+                <div class="form-group full-width">
+                    <label for="hobbies">Hobbies &amp; Interests</label>
+                    <input type="text" id="hobbies" placeholder="Enter hobbies and interests">
+                </div>
+            </section>
+
+            <!-- Submit Button Card -->
+            <div class="submit-card">
+                <button type="submit" id="submitResumeBtn" class="btn btn-success btn-large">BUILD MY RESUME</button>
+                <button type="button" id="resetFormBtn" onclick="resetResumeForm()" class="btn btn-secondary btn-large">CLEAR FORM</button>
+                <a href="resumes.html" id="cancelEditBtn" class="btn btn-secondary btn-large" style="display: none;">CANCEL EDIT</a>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Career Canvas | Student Resume Builder Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

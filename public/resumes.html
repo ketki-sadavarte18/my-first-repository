@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Resumes - Career Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAuth(); loadAllResumes();">
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Career Canvas</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Create Resume</a>
+                <a href="resumes.html" class="active">Saved Resumes</a>
+                <a href="resume.html">View Resume</a>
+                <button onclick="handleLogout()" class="btn-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Intro -->
+    <section class="hero-section">
+        <div class="container">
+            <h2>Saved Resumes</h2>
+            <p>View, edit, or delete resumes stored in the MySQL database.</p>
+        </div>
+    </section>
+
+    <!-- Saved Resumes List -->
+    <main class="container">
+        <div class="action-bar">
+            <h3>All Resume Records</h3>
+            <div class="action-buttons">
+                <a href="index.html" class="btn btn-success">+ Create New Resume</a>
+            </div>
+        </div>
+
+        <!-- Status Message Banner -->
+        <div id="listMessage" class="status-message" style="display: none;"></div>
+
+        <section class="form-card">
+            <div id="loadingMessage" class="empty-state">Loading saved resumes...</div>
+
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>No resumes found in the database yet.</p>
+                <a href="index.html" class="btn btn-primary">Create Your First Resume</a>
+            </div>
+
+            <div id="tableWrapper" class="table-responsive" style="display: none;">
+                <table class="resume-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Professional Title</th>
+                            <th>Email</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resumesTableBody">
+                        <!-- Rows populated dynamically from MySQL via Fetch API -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Career Canvas | Student Resume Builder Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

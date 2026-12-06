@@ -1,0 +1,31 @@
+============================================================
+CAREER CANVAS - QUICK START GUIDE
+============================================================
+
+1. INSTALL SOFTWARE (First Time Only)
+   - Node.js LTS: https://nodejs.org/
+   - MySQL 8.0 + Workbench: https://dev.mysql.com/downloads/installer/
+
+2. SET UP MYSQL DATABASE
+   - Open MySQL Workbench -> connect to Local instance MySQL80.
+   - File -> Open SQL Script -> select "database.sql".
+   - Click the Lightning Bolt icon to run the script.
+
+3. CONFIGURE .env FILE
+   - Copy ".env.example" and rename the copy to ".env".
+   - Open ".env" in Notepad.
+   - Change "YOUR_MYSQL_PASSWORD" to your MySQL password and save.
+
+4. INSTALL DEPENDENCIES & START SERVER
+   Open Command Prompt inside this project folder and run:
+
+   npm install
+   npm start
+
+5. OPEN IN BROWSER
+   Visit: http://localhost:3000
+
+   Test Login Credentials:
+   - Username: student
+   - Password: 12345
+============================================================

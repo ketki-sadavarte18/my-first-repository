@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Resume - Career Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAuth(); displayResume();">
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Career Canvas</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Create Resume</a>
+                <a href="resumes.html">Saved Resumes</a>
+                <a href="resume.html" class="active">View Resume</a>
+                <button onclick="handleLogout()" class="btn-logout">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Generated Resume Container -->
+    <main class="container">
+        <!-- Action Bar -->
+        <div class="action-bar no-print" id="resumeActionBar">
+            <h3>Resume Preview</h3>
+            <div class="action-buttons">
+                <a href="index.html" id="editResumeLink" class="btn btn-primary">Edit This Resume</a>
+                <a href="resumes.html" class="btn btn-secondary">All Saved Resumes</a>
+                <button type="button" onclick="window.print()" class="btn btn-success">Print / Save PDF</button>
+            </div>
+        </div>
+
+        <!-- Status Message Banner -->
+        <div id="resumeStatusMessage" class="status-message" style="display: none;"></div>
+
+        <div class="resume-paper" id="resumePaper" style="display: none;">
+
+            <!-- Header / Contact Info -->
+            <div class="resume-header">
+                <h1 id="resFullName">Student Name</h1>
+                <h3 id="resProfTitle">Professional Title</h3>
+                <div class="contact-info" id="resContactInfo">
+                    <!-- Dynamic email, phone, address, city -->
+                </div>
+                <div class="social-links" id="resSocialLinks">
+                    <!-- Dynamic LinkedIn, GitHub -->
+                </div>
+            </div>
+
+            <!-- Profile Summary Section -->
+            <div class="resume-section" id="secSummary">
+                <h2 class="section-title">PROFILE SUMMARY</h2>
+                <hr class="section-divider">
+                <p id="resSummary" class="resume-text"></p>
+            </div>
+
+            <!-- Education Section -->
+            <div class="resume-section" id="secEducation">
+                <h2 class="section-title">EDUCATION</h2>
+                <hr class="section-divider">
+                <div id="resEducationList">
+                    <!-- Dynamic education items -->
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="resume-section" id="secSkills">
+                <h2 class="section-title">TECHNICAL SKILLS</h2>
+                <hr class="section-divider">
+                <div class="skills-container" id="resSkillsList">
+                    <!-- Dynamic skill tags/list -->
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="resume-section" id="secProjects">
+                <h2 class="section-title">PROJECTS</h2>
+                <hr class="section-divider">
+                <div id="resProjectsList">
+                    <!-- Dynamic projects -->
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="resume-section" id="secExperience">
+                <h2 class="section-title">EXPERIENCE &amp; INTERNSHIPS</h2>
+                <hr class="section-divider">
+                <div id="resExperienceList">
+                    <!-- Dynamic experience entries -->
+                </div>
+            </div>
+
+            <!-- Certifications Section -->
+            <div class="resume-section" id="secCertifications">
+                <h2 class="section-title">CERTIFICATIONS &amp; ACHIEVEMENTS</h2>
+                <hr class="section-divider">
+                <div id="resCertificationsList" class="resume-text">
+                    <!-- Dynamic certifications -->
+                </div>
+            </div>
+
+            <!-- Hobbies Section -->
+            <div class="resume-section" id="secHobbies">
+                <h2 class="section-title">HOBBIES &amp; INTERESTS</h2>
+                <hr class="section-divider">
+                <p id="resHobbies" class="resume-text"></p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Career Canvas | Student Resume Builder Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
